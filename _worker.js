@@ -5883,7 +5883,8 @@ async function 请求日志记录(env, request, 访问IP, 请求类型 = "Get_SU
 	try {
 		const 当前时间 = new Date();
 		const 日志内容 = { TYPE: 请求类型, IP: 访问IP, ASN: `AS${request.cf.asn || '0'} ${request.cf.asOrganization || 'Unknown'}`, CC: `${request.cf.country || 'N/A'} ${request.cf.city || 'N/A'}`, URL: request.url, UA: request.headers.get('User-Agent') || 'Unknown', TIME: 当前时间.getTime() };
-		if (config_JSON.TG.启用 && 是否通知TG){//是否通知TG更改2(加参数开关)			try {
+		if (config_JSON.TG.启用 && 是否通知TG){//是否通知TG更改2(加参数开关)
+			try {
 				const TG_TXT = await env.KV.get('tg.json');
 				const TG_JSON = JSON.parse(TG_TXT);
 				if (TG_JSON?.BotToken && TG_JSON?.ChatID) {
